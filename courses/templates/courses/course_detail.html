@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Course</title>
+    </head>
+<body>
+<h1>{{ course.title }}</h1>
+<p>Description: {{ course.description }}</p>
+<p>
+    <a href="{% url 'courses:edit' course.id %}">Edit</a> |
+    <a href="{% url 'courses:list' %}">Back to list</a>
+</p>
+<h3>Enrolled Students</h3>
+<ul>
+    {% for enrollment in course.enrollment_set.all %}
+        <li>{{ enrollment.student.first_name }} {{ enrollment.student.last_name }} ({{ enrollment.student.email }}) (Free: {{ enrollment.is_free }})</li>
+    {% empty %}
+        <li>No students enrolled.</li>
+    {% endfor %}
+</ul>
+
+
+</body>
+</html>

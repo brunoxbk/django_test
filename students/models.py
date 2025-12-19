@@ -5,7 +5,6 @@ class Student(models.Model):
     first_name = models.CharField(max_length=100)
     last_name = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
-    enrollment_date = models.DateField()
     active = models.BooleanField(default=True)
 
     def __str__(self):

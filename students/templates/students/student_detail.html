@@ -13,5 +13,14 @@
     <a href="{% url 'students:edit' student.id %}">Edit</a> |
     <a href="{% url 'students:list' %}">Back to list</a>
 </p>
+
+<h3>Enrolled Courses</h3>
+<ul>
+    {% for enrollment in student.enrollment_set.all %}
+        <li>{{ enrollment.course.title }} ({{ enrollment.enrollment_date }}) (Free: {{ enrollment.is_free }})</li>
+    {% empty %}
+        <li>No courses enrolled.</li>
+    {% endfor %}
+</ul>
 </body>
 </html>
